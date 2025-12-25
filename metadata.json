@@ -1,0 +1,7 @@
+{
+  "name": "LiveFlow AI DAW",
+  "description": "A professional-grade Session View DAW inspired by Ableton Live, featuring AI-powered loop generation using Gemini.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
