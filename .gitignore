@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Added by finish-up
+build
+.env
+.env.*
+!.env.example
+Thumbs.db
