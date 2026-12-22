@@ -1,81 +1,41 @@
 <div align="center">
-<img src="docs/banner.svg" alt="LiveFlow AI DAW" width="100%">
 
-<a href="https://jonnyrnr.github.io/LivePrompt-G/"><img alt="demo live" src="https://img.shields.io/badge/demo-live-00b8d9?style=for-the-badge&logo=githubpages&logoColor=fff"></a>
+# LiveFlow · a session DAW in the browser
+
+<a href="https://jonnyrnr.github.io/LivePrompt-G/"><img alt="live" src="https://img.shields.io/badge/demo-live-00b8d9?style=for-the-badge&logo=githubpages&logoColor=fff"></a>
 <a href="https://github.com/jonnyrnr/LivePrompt-G/actions"><img alt="deploy" src="https://img.shields.io/github/actions/workflow/status/jonnyrnr/LivePrompt-G/pages.yml?style=for-the-badge&label=build"></a>
 <a href="LICENSE"><img alt="license MIT" src="https://img.shields.io/badge/license-MIT-22c55e?style=for-the-badge"></a>
 
-<img alt="React" src="https://img.shields.io/badge/React-20232a?style=flat-square&logo=react&logoColor=61DAFB">
-<img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=fff">
-<img alt="Vite" src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=fff">
-<img alt="Tone.js" src="https://img.shields.io/badge/Tone.js-F7DF1E?style=flat-square&logo=javascript&logoColor=000">
-<img alt="Tailwind" src="https://img.shields.io/badge/Tailwind-06B6D4?style=flat-square&logo=tailwindcss&logoColor=fff">
-<img alt="Gemini" src="https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=fff">
+**Clip launcher, step editor, synths and effects in Tone.js. Type a vibe to generate clips, with or without AI.**
 
-### An Ableton-style session-view DAW in the browser: describe a vibe, and Gemini composes MIDI clips that play through Tone.js.
-
-**[▶ Open the live app](https://jonnyrnr.github.io/LivePrompt-G/)**
+**[▶ Open the live app](https://jonnyrnr.github.io/LivePrompt-G/)** · press ▶ and you hear the starter beat
 
 </div>
 
-<p align="center"><img src="docs/screenshot.png" alt="LiveFlow AI DAW screenshot" width="820"></p>
+<p align="center"><img src="docs/screenshot.png" alt="LiveFlow" width="820"></p>
 
-Pick a workspace layout (studio desktop, laptop, tablet), then drive an 8-scene × multi-track clip launcher, a mixer with meters, an arrangement timeline and a device chain. Type a prompt like *"Dark cyberpunk 140 bpm with syncopated sub"* and the Neural Engine fills clips with generated patterns.
+## What works
 
-## ✨ Features
+- **Sound on first tap**: the AudioContext resumes on the first tap or key press (browser autoplay rules), and every play action resumes it again.
+- **Session view**: 5 starter tracks (drums, bass, chords, lead, pad) with two ready-made grooves, 6 scenes. Tap a clip to loop it, tap again to stop. **▶ 1–6** launches a whole scene, **Stop all** stops everything. Launches are quantized (1/16 to 1 bar).
+- **Real instruments per track**: synth drum kit (kick, snare, clap, hats, tom), mono bass, poly chords, FM lead, AM pad, arp. Add or delete tracks.
+- **Mixer**: volume, mute, solo per track; **FX** per track: filter cutoff, drive, delay, reverb.
+- **Clip editor**: piano-roll grid (drum rows for drums), tap to add/remove notes (each new note auditions), 1 or 2 bars, transpose, variation, clear, duplicate, delete, rename. Edits apply while the clip plays.
+- **Generate from a prompt**: *Generate* uses a built-in rule-based composer (reads mood, genre, density and "140 bpm" from your words) and needs no key. *AI* asks Gemini for the notes when you add your own key (🔑 button, saved only in your browser); if Gemini fails, its exact error is shown and the built-in composer fills the clip. *Fill scene* writes a clip for every track.
+- **Export audio**: records 4 bars of the live output and downloads it (WebM/Ogg).
+- **Export MIDI**: a format-1 `.mid` with one MIDI track per DAW track, scenes in order, drums on channel 10.
+- The session autosaves in the browser; *New session* resets it.
 
-- **Session view**: scene × track clip launcher (Intro → Outro) with per-track launching
-- **Arrangement view** timeline and **mixer** with per-track volume and stereo master meters
-- **Detail view / device chain** with morph controls ("Neural Warp Engine")
-- **Semantic browser**: search by mood/key/tag, prompt history
-- **AI pattern generation**: Gemini returns MIDI patterns for genre + mood, loaded straight into clips
-- **Responsive workspaces**: desktop multi-pane, laptop tabs, touch-friendly tablet mode
-- Guided onboarding tour; transport with tempo, quantize and play/stop
-
-<table><tr><td width="50%"><img src="docs/workspace-picker.png" alt="Workspace picker"><br><sub>Workspace picker</sub></td><td width="50%"><img src="docs/screenshot.png" alt="Session view, mixer and device chain"><br><sub>Session view, mixer and device chain</sub></td></tr></table>
-
-## 🧠 How it works
-
-```mermaid
-flowchart LR
-  P[Prompt bar<br/>vibe · genre · bpm] --> G[geminiService.ts<br/>Gemini → JSON MIDI pattern]
-  G --> C[Clip in Session grid]
-  C --> A[audioService.ts<br/>Tone.js synths · transport]
-  M[Mixer / Device chain] --> A
-  A --> O[🔊 Web Audio out]
-```
-
-```text
-App.tsx                       shell, state, key gate, onboarding
-components/SessionView.tsx    clip launcher grid
-components/ArrangementView.tsx · Mixer.tsx · DetailView.tsx · Browser.tsx · Transport.tsx
-services/audioService.ts      Tone.js engine (synths, volumes, transport)
-services/geminiService.ts     AI MIDI pattern generation
-public/byok.js                demo mode / bring-your-own-key
-```
-
-## 🚀 Run it
+## Run locally
 
 ```bash
-git clone https://github.com/jonnyrnr/LivePrompt-G.git && cd LivePrompt-G
 npm install
-echo "GEMINI_API_KEY=your_key" > .env.local   # optional, AI generation only
-npm run dev
+npm run dev     # http://localhost:3000
+npm run build   # static site in dist/
 ```
 
-### 🔑 AI features & your API key
+## Tested
 
-The public demo ships **without any API key**. Everything except the AI buttons works out of the box; to try the AI features, click **Add key** in the demo bar and paste a free [Gemini API key](https://aistudio.google.com/apikey). It is stored only in your browser's `localStorage` and sent only to Google. For local dev, put `GEMINI_API_KEY=...` in `.env.local` instead.
+Headless Chromium with the real autoplay policy: before a tap the output is silent; after ▶ the measured peak at the speakers is above 0.4; launching a single clip, auditioning a note, exporting MIDI (valid `MThd`) and exporting audio all verified.
 
-> For a production deployment, move Gemini calls behind a small server proxy so no key ever reaches the browser.
-
-## 🗺️ Roadmap
-
-- [ ] MIDI and WAV export
-- [ ] Save/load projects (localStorage, then cloud)
-- [ ] Web MIDI input for hardware controllers
-- [ ] Sample-based tracks and audio clips
-
-## 📄 License
-
-MIT © Jonathan Wiese ([@jonnyrnr](https://github.com/jonnyrnr)). See [LICENSE](LICENSE).
+MIT licensed.
