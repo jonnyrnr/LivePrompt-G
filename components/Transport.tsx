@@ -72,7 +72,7 @@ const Transport: React.FC<TransportProps> = ({
           >
             <Key size={12} className={hasApiKey ? 'text-[#00F0FF]' : 'text-orange-500'} />
             <span className={`text-[8px] font-black uppercase tracking-widest ${hasApiKey ? 'text-[#00F0FF]/60' : 'text-orange-500'}`}>
-              {hasApiKey ? 'Core Active' : 'Paid Key Required'}
+              {hasApiKey ? 'Core Active' : 'Add Gemini Key'}
             </span>
           </div>
           
@@ -110,7 +110,7 @@ const Transport: React.FC<TransportProps> = ({
           <input 
             type="text" value={globalPrompt} onChange={(e) => onPromptChange(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && onGenerate()}
-            placeholder={hasApiKey ? "Describe vibe: 'Dark Cyberpunk 140bpm with syncopated sub' or 'Ethereal Lo-fi chord swell'..." : "Configure Paid API Key to access Neural Engine..."}
+            placeholder={hasApiKey ? "Describe vibe: 'Dark Cyberpunk 140bpm with syncopated sub' or 'Ethereal Lo-fi chord swell'..." : "Add a free Gemini API key (top left) to unlock the Neural Engine..."}
             disabled={!hasApiKey}
             className="w-full bg-black/60 border border-white/5 rounded-full py-2.5 pl-11 pr-12 text-sm text-white focus:outline-none focus:border-[#00F0FF]/40 transition-all placeholder-white/10 disabled:cursor-not-allowed shadow-inner"
           />

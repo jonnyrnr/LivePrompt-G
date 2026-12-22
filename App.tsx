@@ -56,6 +56,9 @@ const App: React.FC = () => {
     if (window.aistudio?.openSelectKey) {
       await window.aistudio.openSelectKey();
       setHasApiKey(true);
+    } else {
+      // Public demo: bring-your-own Gemini key, stored only in this browser (public/byok.js)
+      (window as any).__setGeminiKey__?.();
     }
   };
 
